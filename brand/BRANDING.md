@@ -1,10 +1,12 @@
 # Soap Bros — brand guidelines
 
-**Version 1.0 · 2026-11-14 · Soap Bros Platforms, from the Soap Bros game studio**
+**Version 2.0 · 2026-12-29 · Soap Bros Platforms, from the Soap Bros game studio**
 
 This is the one document that says how Soap Bros looks and sounds. It is written to be read by a person, pasted into an LLM, or imported into design software. Every value here is also in machine-readable form: [`tokens.json`](tokens.json) and [`tokens.css`](tokens.css). If this file and the tokens disagree, the tokens win; tell the owner.
 
 **Using it with an LLM:** paste section 14, "Prompt block", at the top of the conversation, and attach `tokens.css`. **Using it in design software:** read `tokens.json` for values, load the fonts in section 5, place the logo files from `logo/`.
+
+**What changed in 2.0:** the look now follows [soapbros.github.io](https://soapbros.github.io): one typeface, a cool mineral ground, near-black ink, 2 px rules and no shadows. The pixel fonts, the yellow buttons, the offset shadows and the stepped motion of version 1 are retired. The logo, the names, the voice and the client rules did not change.
 
 ---
 
@@ -12,7 +14,7 @@ This is the one document that says how Soap Bros looks and sounds. It is written
 
 Soap Bros is a pixel game studio and the platform team behind it. The studio makes small, carefully made pixel games. **Soap Bros Platforms** builds cloud platforms as code: landing zones, delivery pipelines, data and AI platforms, and a developer portal.
 
-The two halves share one personality: **playful on the surface, rigorous underneath.** The look is a friendly 8-bit game. The work is careful, reviewed and honest about what has and has not been proven.
+The two halves share one personality: **calm and exact, with one playful mark.** The look is plain, quiet and easy to read. The work is careful, reviewed and honest about what has and has not been proven. The games are where the pixels live.
 
 The mascot is a pixel rubber duck in a bubble bath. It is the logo.
 
@@ -20,19 +22,19 @@ The mascot is a pixel rubber duck in a bubble bath. It is the logo.
 
 | File | Use |
 |---|---|
-| `logo/soapbros-duck.jpg` (440 × 352) | The mark: duck, bubbles and foam. Headers, READMEs, the app sidebar, the sales pitch. |
+| `logo/soapbros-duck.jpg` (440 × 352) | The mark: duck, bubbles and foam. Page headers, documents, the sales pitch. |
 | `logo/soapbros-logo-sheet.png` (1024 × 1024) | The full sheet: the mark, the stacked wordmark "SOAP BROS", and the badge "SOAP BROS · PIXEL GAME STUDIO · EST. 2026". Take wordmark and badge from here. |
 | `favicons/` | favicon.ico, 16, 32, 48, 180 (Apple), 192 and 512 px PNGs, and an SVG wrapper, all cropped square on the duck. |
 
 **Rules**
 
 1. **Never redraw the logo.** No rebuilding it from rectangles, CSS or SVG, no emoji stand-in, no AI-generated copy, no "placeholder duck". If the file you need is missing or too small, ask for it.
-2. Keep the duck on its own off-white tile (about `#EDECE7`). On a dark page, give the tile a 3 px outline in the line colour.
+2. Keep the duck on its own off-white tile (about `#EDECE7`). On a dark page, give the tile a 2 px outline in the line colour.
 3. Do not recolour, crop, rotate, stretch, add effects or put it on a busy picture.
 4. Clear space: at least the height of one bubble (about 12 % of the mark's height) on every side.
 5. Minimum size: 32 px wide on screen. Below that, use the favicon.
 6. Scale in whole steps where possible and set `image-rendering: pixelated` so the pixels stay crisp.
-7. The wordmark is set in Silkscreen (section 5), upper case. Do not set it in any other face.
+7. In running layouts the name is set as text: **SOAP BROS** in Inter 800, upper case, 0.08 em letter spacing, with "PLATFORMS" beside it in weight 500 for the platform business. The pixel wordmark and badge exist only as artwork on the logo sheet; do not reset them in a font.
 
 ## 3. Names
 
@@ -43,41 +45,25 @@ The mascot is a pixel rubber duck in a bubble bath. It is the logo.
 
 ## 4. Colour
 
-Colour is semantic. Every colour has one job; do not use a colour outside its job.
+Colour is semantic. Every colour has one job; do not use a colour outside its job. The page is ground, ink and rules; there is no accent colour.
 
-### Light (default)
+| Token | Light | Dark | Job |
+|---|---|---|---|
+| `ground` | `#DCE3E1` | `#121A19` | Page background |
+| `surface` | `#FFFFFF` | `#1B2625` | Panels, cards, tables |
+| `raised` | `#CFD8D6` | `#263433` | Table heads, code, quiet highlight |
+| `ink` | `#14201F` | `#E4ECEA` | Text |
+| `muted` | `#3F4E4C` | `#A9B8B5` | Secondary text |
+| `line` | `#14201F` | `#B9C7C4` | Outlines and rules |
+| `link` | `#0A5A6E` | `#6CC4DA` | Links, focus ring |
+| `fill` | `#14201F` | `#E4ECEA` | The main action, and the one thing a picture is about |
+| `on-fill` | `#DCE3E1` | `#121A19` | Text on fill |
+| `ok` | `#1E7A45` | `#5FCF85` | Success text; on ground use it large or bold only |
+| `warn` | `#8A5200` | `#E8A33D` | Warning text |
+| `warn-bg` | `#F8E9CC` | `#3A2A12` | Panel behind a warning |
+| `no` | `#B3261E` | `#F08A7A` | Error text |
 
-| Token | Hex | Job |
-|---|---|---|
-| `ground` | `#F1EDE3` | Page background |
-| `paper` | `#FBF8F1` | Panels, cards, tables |
-| `ink` | `#141210` | Text, outlines, shadows |
-| `muted` | `#5F584D` | Secondary text |
-| `duck` | `#F7C21A` | Fill for the main action and highlights. **Never** text on paper (contrast 1.56:1). |
-| `beak` | `#F08A1C` | Second accent, small highlights |
-| `bubble` | `#5EC3EF` | Focus ring, decorative bubbles |
-| `foam` | `#CFEEFB` | Quiet highlight panel |
-| `link` | `#0B6C96` | Links on paper |
-| `ok` | `#23703C` | Success text |
-| `warn` | `#A85A06` | Warning text |
-| `no` | `#B3402E` | Error text |
-
-### Dark
-
-| Token | Hex |
-|---|---|
-| `ground` | `#12161D` |
-| `paper` | `#1A2029` |
-| `ink` | `#ECE7DA` |
-| `muted` | `#A2ABBA` |
-| `line` (outlines) | `#8E99AE` |
-| `shadow` | `#05070A` |
-| `foam` | `#1C3A4B` |
-| `link` | `#5EC3EF` |
-| `ok` / `warn` / `no` | `#5FCF85` / `#F08A1C` / `#F08A7A` |
-| `duck`, `beak`, `bubble` | unchanged |
-
-Text on `duck`, `beak` or `bubble` fills is always `ink` `#141210`.
+The duck's yellow, orange and blue belong to the logo file. They are not used for buttons, text, panels or anything else.
 
 ### Cloud colours
 
@@ -96,96 +82,98 @@ Always pair a cloud colour with the cloud's name in text. Colour alone is not en
 
 Body text must reach **4.5:1**, large text and UI outlines **3:1**.
 
-| Pair | Ratio |
-|---|---|
-| ink on ground | 15.98 |
-| ink on paper | 17.62 |
-| muted on paper | 6.62 |
-| ink on duck | 11.29 |
-| ink on beak | 7.44 |
-| ink on bubble | 9.37 |
-| ink on foam | 15.37 |
-| link on paper | 5.50 |
-| ok on paper | 5.73 |
-| warn on paper | 4.79 |
-| no on paper | 5.37 |
-| dark ink on dark paper | 13.26 |
-| dark muted on dark paper | 7.07 |
-| dark link on dark paper | 8.21 |
-| **duck on paper as text** | **1.56 — fails; never do this** |
+| Pair | Light | Dark |
+|---|---|---|
+| ink on ground | 12.83 | 14.72 |
+| ink on surface | 16.71 | 12.94 |
+| ink on raised | 11.50 | 10.78 |
+| muted on ground | 6.70 | 8.59 |
+| muted on surface | 8.73 | 7.56 |
+| muted on raised | 6.00 | 6.29 |
+| link on ground | 5.96 | 8.88 |
+| link on surface | 7.77 | 7.80 |
+| on-fill on fill | 12.83 | 14.72 |
+| ok on surface | 5.35 | 7.95 |
+| ok on ground | 4.10 | 9.05 |
+| warn on surface | 6.38 | 7.20 |
+| warn on ground | 4.90 | 8.19 |
+| warn on warn-bg | 5.32 | 6.40 |
+| no on surface | 6.53 | 6.38 |
+| no on ground | 5.01 | 7.26 |
 
-`#2F8F4E` is a valid green for shapes and icons (3.84:1) but **not for small text**; use `ok` for text.
+Light `ok` on `ground` is below 4.5:1. Put small success text on `surface`.
 
 ## 5. Typography
 
-Three faces, all free, all from Google Fonts:
+One face, free, from Google Fonts: **Inter**.
 
 ```
-https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&display=swap
+https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap
 ```
 
-| Role | Face | Use |
+| Role | Weight | Setting |
 |---|---|---|
-| Display | **Silkscreen** 400 / 700 | Wordmark, headings, table headers, big numbers |
-| Arcade | **Press Start 2P** 400 | Tiny labels, buttons, badges. 9 to 12 px only. Never body text. |
-| Body | **IBM Plex Mono** 400 / 500 / 600 | All running text, tables, code, data |
+| Largest title | 800 | letter spacing -0.045 em, line height 0.92 |
+| Headings | 700 | letter spacing -0.02 em, line height 1.1 |
+| Lead line | 600 | letter spacing -0.015 em |
+| Body | 400 | 16 px, line height 1.6 |
+| Buttons | 600 | 15 px |
+| Small labels | 700 | 11 to 12 px, upper case, letter spacing 0.12 to 0.14 em |
 
-Scale (px): 11 label · 13 small · 15 body · 17 lead · 20 / 28 / 44 headings · 32 to 92 hero (fluid).
-Line height: body 1.65, headings 1.05. Keep running text to about 65 characters a line. Headings use balanced wrapping. Numbers that line up use tabular figures. Upper-case labels get a little letter spacing.
+Headings are set in sentence case. Only small labels and the name are upper case. Keep running text to about 65 characters a line. Headings use balanced wrapping. Numbers that line up use tabular figures.
 
-Fallbacks, in order: Silkscreen and Press Start 2P → `"Courier New", monospace`; IBM Plex Mono → `ui-monospace, "SF Mono", Menlo, monospace`. The pixel faces are for Latin text. For Japanese, set the text in a clean system Gothic face (for example Noto Sans JP) and keep Silkscreen for numerals, labels and the wordmark.
+Code and terminal output use a fixed-width face so columns line up: `ui-monospace, "SF Mono", Menlo, monospace` on pages, IBM Plex Mono in rendered pictures of a terminal.
 
-## 6. Shape, depth and layout
+Fallback: `system-ui, -apple-system, "Segoe UI", sans-serif`. For Japanese, use a clean Gothic face such as Noto Sans JP beside Inter.
+
+## 6. Shape and layout
 
 - **Square corners.** Radius 0 everywhere.
-- **Thick outlines.** 3 px ink outline on panels, buttons, inputs and tiles; 4 px on the biggest panels.
-- **Hard shadows.** An offset shadow with **no blur**: `4px 4px 0` on normal elements, `8px 8px 0` on hero panels, in the shadow colour.
+- **2 px rules.** One outline weight for panels, buttons, inputs and tiles, in the `line` colour. 1 px lines inside tables.
+- **Flat.** No shadows, gradients, blur or glow. Separate things with a rule, a surface or space.
 - **Spacing** on a 4 px unit: 4, 8, 12, 16, 24, 32, 48, 64.
-- **Layout.** Left-aligned. Maximum content width 1080 to 1280 px. Cards and tiles in auto-fitting grids. Side gutter at least 16 px at every width. Nothing may scroll sideways except wide tables and code, each in their own scroll box.
-- **Depth** comes from the offset shadow and from overlap, not from gradients, blur or glow.
-- **Do not use:** rounded corners, soft drop shadows, gradients, glassmorphism, centred-everything hero layouts, stock illustration, emoji as icons or markers, purple-to-blue washes.
+- **Layout.** Left-aligned. Maximum content width 1080 to 1280 px. Side gutter at least 16 px at every width. Nothing may scroll sideways except wide tables, diagrams and code, each in their own scroll box.
+- **Do not use:** rounded corners, drop shadows, gradients, glassmorphism, centred-everything hero layouts, stock illustration, emoji as icons or markers, purple-to-blue washes.
 
 ## 7. Components
 
-**Panel.** `paper` fill, 3 px ink outline, `4px 4px 0` shadow.
+**Panel.** `surface` fill, 2 px outline.
 
-**Primary button.** `duck` fill, `ink` text in Press Start 2P 12 px, 3 px outline, `4px 4px 0` shadow. Hover: move up-left 2 px and grow the shadow to 6 px. Press: move down-right 4 px and drop the shadow. Focus: a 4 px `bubble` ring, 3 px away.
+**Primary button.** `fill` background, `on-fill` text in Inter 600, 15 px, padding 15 by 20 px, 2 px outline. Hover: the background goes transparent and the text turns `ink`.
 
-**Secondary button.** Same, with `paper` fill.
+**Secondary button.** Transparent with a 2 px outline. Hover: it takes the `fill` colours.
 
-**Tile (a number and a label).** Panel with a 6 px coloured bar on top (the cloud colour), a large figure in Press Start 2P, a small muted label. A tile that filters shows a thicker ink ring when selected.
+**Tile (a number and a label).** Panel with a large figure in Inter 800 and a small muted label. A cloud's tile has an 8 px bar on top in the cloud colour.
 
-**Table.** Panel containing a fixed-layout table. Headers in Silkscreen, 11 px, upper case, muted. 1 px row lines. **Cells never wrap.** Long text ends in an ellipsis and shows in full on hover or in an info card. Row hover uses a faint tint.
+**Table.** Panel containing the table. Headers are small labels on `raised`. 1 px row lines. **Cells never wrap in data tables.** Long text ends in an ellipsis and shows in full on hover or in an info card.
 
 **Info card.** A panel that opens from a small `i` button, with a title, the full text, tags and the main action. Closes with Esc or a click outside.
 
-**Tag / chip.** 1 px outline, no fill, small text.
+**Tag / chip.** 2 px outline, small label text. A quiet tag may sit on `raised`.
 
 **Status.** A word and a colour, never colour alone: PASSED (`ok`), NOTE (`warn`), FAILED (`no`).
 
-**Focus.** Every interactive element shows a visible 4 px `bubble` ring.
+**Focus.** Every interactive element shows a visible 3 px `link` outline, 2 px away.
 
 ## 8. Motion
 
-- **Stepped, never eased.** Use `steps(2)` timing, 80 ms, for hover and press.
-- The duck may bob (a 6 px vertical step every 1.6 s). Bubbles may rise slowly and loop. Dashed lines in diagrams may march. That is all.
-- **Respect reduced motion:** with `prefers-reduced-motion: reduce`, turn all animation and transitions off.
+- Almost none. Colour may change over 120 ms on hover. Nothing bobs, blinks, floats or marches.
+- **Respect reduced motion:** with `prefers-reduced-motion: reduce`, turn all transitions off.
 - Nothing may be hidden until an animation reveals it. The page must be complete at rest.
 
 ## 9. Imagery and icons
 
-- **Pixel art** only for illustration. Keep to the palette. Do not upscale with smoothing; scale by whole steps with `image-rendering: pixelated`.
-- **Decorative bubbles:** small squares with a 3 px `bubble` outline and `foam` fill.
-- **UI icons:** simple outlined glyphs at 16 to 18 px in the text colour, inside a 28 px square with a 2 px outline when they stand alone (as in table rows). Use one icon set per product.
-- **Diagrams:** boxes with 4 px ink outlines, flat fills from the palette, dashed ink connectors, labels in Press Start 2P and Plex Mono. Draw what actually connects; do not decorate.
-- **Tool logos** (Terraform, Kubernetes, and so on): see section 10.
+- **Pixel art** is for the logo and the games. Do not use it as decoration on platform pages. Never upscale it with smoothing; scale by whole steps with `image-rendering: pixelated`.
+- **UI icons:** simple outlined glyphs at 16 to 18 px in the text colour. Use one icon set per product.
+- **Diagrams:** `surface` boxes with 2 px outlines, solid 2 px connectors with a filled arrowhead, names in Inter 700 and notes in `muted`. The one box the picture is about is solid `fill`. A dashed outline means "early" or "planned" and always has the word beside it. Draw what actually connects; do not decorate.
+- **Tool logos** (OpenTofu, Kubernetes, and so on): see section 10.
 
 ## 10. Third-party tool logos
 
 `tool-logos/` holds single-colour marks for the tools we use or plan to use.
 
 - Use them only to say which tool something works with, at one height (20 px in text rows, 32 to 36 px in a toolbox grid), with the tool's name beside or under the mark.
-- One mid-tone, `#6B778C`, so marks read on light and dark pages and never compete with the duck. On hover in a toolbox they may switch to `ink` on a `duck` tile.
+- One mid-tone, `#6B778C`, so marks read on light and dark pages and never compete with the duck. On hover in a toolbox they may switch to `ink`.
 - **No official mark on hand → write the name as text.** Never draw a stand-in. Currently text-only: Terragrunt, Terramate, STACKIT, Sakura Cloud, OPA, Checkov, cert-manager, External Secrets, Kyverno.
 - Every page that shows them carries: *"All product names and logos belong to their owners. They are shown to say which tools we work with and do not imply endorsement."*
 - Some owners publish rules for their marks. Check them before the marks go into anything sold or sent to a client.
@@ -222,8 +210,7 @@ The portal implements all of this: see `godo/.claude/skills/portal-skin/SKILL.md
 - Never use colour alone: pair it with a word, a shape or an icon.
 - Visible focus on everything interactive; full keyboard operation.
 - Respect reduced motion. Keep tap targets at least 32 px.
-- Pixel faces are hard to read at length; keep them to headings and short labels.
-- Give every image alt text that says what it shows ("Soap Bros: a pixel rubber duck in a bubble bath"). Decorative bubbles are hidden from screen readers.
+- Give every image alt text that says what it shows ("Soap Bros: a pixel rubber duck in a bubble bath").
 
 ## 14. Prompt block
 
@@ -234,21 +221,23 @@ You are designing for Soap Bros, a pixel game studio and its platform business
 (Soap Bros Platforms). Follow these brand rules exactly. If a request conflicts
 with them, say so and ask before breaking them.
 
-LOOK: friendly 8-bit game on the surface, rigorous underneath.
-- Colours (light): ground #F1EDE3, paper #FBF8F1, ink #141210, muted #5F584D,
-  duck yellow #F7C21A (fills only, never text on paper), beak orange #F08A1C,
-  bubble blue #5EC3EF, foam #CFEEFB, link #0B6C96, ok #23703C, warn #A85A06,
-  no #B3402E. Dark: ground #12161D, paper #1A2029, ink #ECE7DA, muted #A2ABBA,
-  line #8E99AE, shadow #05070A, foam #1C3A4B, link #5EC3EF.
-- Text on duck, beak or bubble is always ink #141210.
-- Fonts: Silkscreen for headings and wordmark, Press Start 2P for tiny labels
-  and buttons (9-12 px only), IBM Plex Mono for all body text. All on Google Fonts.
-- Square corners (radius 0). 3 px ink outlines. Hard offset shadows with no
-  blur: 4px 4px 0 normal, 8px 8px 0 for hero panels. 4 px spacing unit.
-- Motion is stepped (steps(2), 80 ms), never eased. Honour reduced motion.
+LOOK: calm and exact, with one playful mark. The reference is soapbros.github.io.
+- Colours (light): ground #DCE3E1, surface #FFFFFF, raised #CFD8D6, ink
+  #14201F, muted #3F4E4C, line #14201F, link #0A5A6E, fill #14201F, on-fill
+  #DCE3E1, ok #1E7A45, warn #8A5200, warn-bg #F8E9CC, no #B3261E.
+- Colours (dark): ground #121A19, surface #1B2625, raised #263433, ink
+  #E4ECEA, muted #A9B8B5, line #B9C7C4, link #6CC4DA, fill #E4ECEA, on-fill
+  #121A19, ok #5FCF85, warn #E8A33D, warn-bg #3A2A12, no #F08A7A.
+- There is no accent colour. The main action is solid ink (fill with on-fill
+  text). The duck's yellow appears only in the logo file.
+- Font: Inter for everything, from Google Fonts. Largest title 800 with tight
+  letter spacing (-0.045em), headings 700, body 400 at 16px/1.6, small labels
+  700, upper case, 0.14em. Code: ui-monospace.
+- Square corners (radius 0). 2 px outlines. No shadows. 4 px spacing unit.
+- Motion: colour changes on hover only. Honour reduced motion.
 - No gradients, blur, glow, rounded corners, glassmorphism, emoji as icons,
   stock illustration, centred-everything heroes or purple-blue washes.
-- Tables never wrap text: truncate with an ellipsis and show the rest on hover.
+- Data tables never wrap: truncate with an ellipsis and show the rest on hover.
 - Cloud colours (Azure #2F7FD6, AWS #E08A1E, Google Cloud #2F9E5B, STACKIT
   #8A63D2, Huawei #C8102E, Sakura #E86AA6) label clouds only, with the cloud's
   name beside them. Never use them for status.
@@ -275,7 +264,7 @@ client's logo, and keep their screens free of Soap Bros names and colours
 unless they asked for them.
 
 ACCESSIBILITY: text at least 4.5:1, outlines and large text at least 3:1,
-never colour alone, visible focus rings (4 px bubble blue), keyboard operable,
+never colour alone, visible focus outlines (3 px, link colour), keyboard operable,
 meaningful alt text.
 ```
 
@@ -288,6 +277,6 @@ meaningful alt text.
 | Logos and favicons | `brand/logo/`, `brand/favicons/` |
 | Tool logos | `brand/tool-logos/` |
 | Working rules for AI coding agents | `CLAUDE.md` in this repository |
-| The live look | soapbros.github.io; the femto portal's `soapbros` and `soapbros-dark` skins |
+| The live look | [soapbros.github.io](https://soapbros.github.io); the portal's default skin, "Strata" |
 
 Change this guide in a pull request, update `tokens.json` and `tokens.css` in the same change, and bump the version at the top.

@@ -36,8 +36,8 @@ Brand rules, tokens, logos and a paste-into-any-LLM prompt block are in
 `SoapBros/.github`, `brand/BRANDING.md` (public). Follow them for anything
 visual or any wording a customer sees.
 
-The portal's look is pluggable. Its default is always the Soap Bros 8-bit
-skin with the real duck-and-bubbles logo; never draw a logo or a stand-in.
+The portal's look is pluggable. Its default is the "Strata" skin, in the
+colours and type of soapbros.github.io; never draw a logo or a stand-in.
 Changing the look, or matching it to a client, follows
 `godo/.claude/skills/portal-skin/SKILL.md`.
 
